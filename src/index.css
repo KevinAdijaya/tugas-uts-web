@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #f9f9f9;
+    color: #1a1c1c;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: #c41e3a;
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  .glass-nav {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    user-select: none;
+  }
+
+  .icon-filled {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+
+  .btn-primary {
+    @apply px-6 py-3 bg-primary-container text-on-primary font-bold rounded-xl
+           shadow-brand hover:bg-primary active:scale-[0.98] transition-all duration-200;
+  }
+
+  .btn-secondary {
+    @apply px-6 py-3 border-2 border-outline-variant/40 text-primary font-bold rounded-xl
+           hover:bg-surface-container-low active:scale-[0.98] transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-surface-container-lowest rounded-2xl shadow-brand overflow-hidden;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold
+           uppercase tracking-wide transition-all duration-200;
+  }
+
+  .chip-unselected {
+    @apply chip bg-surface-container-high text-on-surface-variant
+           hover:bg-surface-container-highest cursor-pointer;
+  }
+
+  .chip-selected {
+    @apply chip bg-primary-container text-on-primary cursor-pointer;
+  }
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f3f3f3;
+}
+::-webkit-scrollbar-thumb {
+  background: #e3bebd;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9e0027;
+}
+
+/* Page transition */
+.page-enter {
+  animation: fadeUp 0.3s ease-out both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
